@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Web Institucional - Cuestionario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        body {
+            padding: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background: white;
+            min-height: 100vh;
+            padding: 16px;
+            padding-bottom: 80px;
+        }
+        .header {
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+        .header h1 {
+            font-size: 20px;
+            color: #1a3a5c;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .progress {
+            display: flex;
+            gap: 3px;
+            margin: 14px 0 20px;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 3px;
+            background: #ddd;
+            border-radius: 99px;
+        }
+        .progress-bar.done {
+            background: #185FA5;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        .required {
+            color: #e74c3c;
+        }
+        .hint {
+            font-size: 11px;
+            color: #999;
+            font-style: italic;
+            margin-top: 2px;
+        }
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            color: #333;
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: white;
+        }
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 20px;
+            padding-right: 36px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #185FA5;
+            box-shadow: 0 0 0 2px rgba(24, 95, 165, 0.1);
+        }
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 24px;
+            margin-bottom: 20px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px;
+            background: white;
+            border-top: 1px solid #eee;
+            z-index: 100;
+        }
+        button {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        button:active {
+            background: #f9f9f9;
+        }
+        button.primary {
+            background: #25D366;
+            color: white;
+            border-color: #25D366;
+        }
+        button.primary:active {
+            background: #1fa855;
+        }
+        .success-msg {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-top: 12px;
+            color: #155724;
+            font-size: 13px;
+            display: none;
+            text-align: center;
+        }
+        .success-msg.show {
+            display: block;
+        }
+        .hidden {
+            display: none;
+        }
+        .start-button {
+            width: 100%;
+            margin: 40px 0;
+            padding: 14px 20px;
+            font-size: 15px;
+        }
+        #startScreen {
+            text-align: center;
+            padding-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Web Institucional</h1>
+            <p>Cuestionario para diseñar tu presencia digital profesional. Toma ~5 minutos.</p>
+        </div>
+
+        <div class="progress" id="progress"></div>
+
+        <div id="startScreen">
+            <button class="start-button primary" onclick="mostrarFormulario()">Empezar</button>
+        </div>
+
+        <form id="form" class="hidden">
+            
+            <div class="form-group">
+                <label>Nombre de tu empresa/estudio <span class="required">*</span></label>
+                <input type="text" name="nombre_empresa" required placeholder="Nombre legal de la empresa">
+            </div>
+
+            <div class="form-group">
+                <label>Tu nombre <span class="required">*</span></label>
+                <input type="text" name="nombre" required placeholder="Tu nombre completo">
+            </div>
+
+            <div class="form-group">
+                <label>¿Qué hace tu empresa/negocio? <span class="required">*</span></label>
+                <textarea name="que_hace" required placeholder="Ej: Somos una consultora de marketing, Un restaurante de comida italiana, Un taller mecánico..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuánto tiempo llevas en el rubro? <span class="required">*</span></label>
+                <input type="text" name="trayectoria" required placeholder="Ej: 15 años, 5 años, recién comenzamos...">
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuáles son tus principales productos/servicios? <span class="required">*</span></label>
+                <textarea name="servicios" required placeholder="Ej: Estrategia digital, Campañas en redes, Consultoría..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuántas secciones necesitás? <span class="required">*</span></label>
+                <select name="secciones" required onchange="mostrarAlerta()">
+                    <option value="">-- Selecciona --</option>
+                    <option value="3">3 secciones</option>
+                    <option value="4">4 secciones</option>
+                    <option value="5">5 secciones</option>
+                    <option value="6">6 secciones (costo extra)</option>
+                    <option value="7">7 secciones (costo extra)</option>
+                    <option value="8">8 secciones (costo extra)</option>
+                </select>
+                <div class="hint" id="alerta-secciones" style="color: #e74c3c; display: none; margin-top: 6px;">⚠️ Secciones extras tienen costo adicional. Consultar.</div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Querés mostrar algún trabajo o proyecto anterior en la web?</label>
+                <select name="mostrar_trabajos">
+                    <option value="">-- Selecciona --</option>
+                    <option value="si">Sí, queremos mostrar</option>
+                    <option value="no">No, solo información de servicios</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Tenés logo de tu empresa?</label>
+                <select name="logo">
+                    <option value="">-- Selecciona --</option>
+                    <option value="si">Sí, tengo</option>
+                    <option value="no">No tengo</option>
+                    <option value="necesito">Necesito que me ayudes a armarlo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Querés mostrar el equipo/staff?</label>
+                <select name="mostrar_equipo">
+                    <option value="">-- Selecciona --</option>
+                    <option value="si">Sí, completo</option>
+                    <option value="parcial">Solo algunos</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Tenés testimonios o reseñas de clientes?</label>
+                <select name="testimonios">
+                    <option value="">-- Selecciona --</option>
+                    <option value="si">Sí, tengo varios</option>
+                    <option value="algunos">Algunos</option>
+                    <option value="no">No tengo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Tenés fotos de calidad de tu empresa/equipo/oficina?</label>
+                <select name="fotos">
+                    <option value="">-- Selecciona --</option>
+                    <option value="muchas">Muchas</option>
+                    <option value="algunas">Algunas</option>
+                    <option value="ninguna">Ninguna</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Cuál es tu principal canal de contacto? <span class="required">*</span></label>
+                <select name="contacto" required>
+                    <option value="">-- Selecciona --</option>
+                    <option value="wsp">WhatsApp</option>
+                    <option value="telefono">Teléfono</option>
+                    <option value="email">Email</option>
+                    <option value="formulario">Formulario en la web</option>
+                    <option value="ambos">Múltiples canales</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Tu WhatsApp <span class="required">*</span></label>
+                <input type="text" name="whatsapp" required placeholder="+54 9 2616932091">
+            </div>
+
+            <div class="form-group">
+                <label>¿Cómo querés que se sienta la web? <span class="required">*</span></label>
+                <select name="sensacion" required>
+                    <option value="">-- Selecciona --</option>
+                    <option value="profesional">Profesional y confiable</option>
+                    <option value="cercana">Cercana y amigable</option>
+                    <option value="premium">Premium y exclusiva</option>
+                    <option value="moderna">Moderna y dinámica</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>¿Colores específicos que te gusten?</label>
+                <input type="text" name="colores" placeholder="Ej: Azul y blanco, tonos tierra...">
+            </div>
+
+            <div class="form-group">
+                <label>¿Hay webs que te gusten? (pasá el link)</label>
+                <input type="text" name="referencias" placeholder="Ej: https://ejemplo.com (opcional)">
+            </div>
+
+            <div class="form-group">
+                <label>Notas o comentarios adicionales</label>
+                <textarea name="notas" placeholder="Algo más que quieras que sepa..."></textarea>
+            </div>
+
+            <div style="height: 80px;"></div>
+
+            <div class="success-msg" id="successMsg">✓ Enviado correctamente</div>
+        </form>
+    </div>
+
+    <div class="button-group" id="buttonGroup" style="display: none;">
+        <button type="button" onclick="volver()">Volver</button>
+        <button type="button" onclick="enviarWhatsApp()" class="primary">Enviar respuestas</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('form');
+        const buttonGroup = document.getElementById('buttonGroup');
+        
+        function updateProgress() {
+            const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
+            let filled = 0;
+            inputs.forEach(input => {
+                if (input.value.trim()) filled++;
+            });
+            
+            const progress = document.getElementById('progress');
+            progress.innerHTML = '';
+            for (let i = 0; i < inputs.length; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'progress-bar' + (i < filled ? ' done' : '');
+                progress.appendChild(bar);
+            }
+        }
+
+        function mostrarFormulario() {
+            document.getElementById('startScreen').classList.add('hidden');
+            form.classList.remove('hidden');
+            buttonGroup.style.display = 'flex';
+            updateProgress();
+        }
+
+        function volver() {
+            form.classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            buttonGroup.style.display = 'none';
+        }
+
+        function mostrarAlerta() {
+            const select = document.querySelector('select[name="secciones"]');
+            const alerta = document.getElementById('alerta-secciones');
+            const valor = parseInt(select.value);
+            
+            if (valor >= 6) {
+                alerta.style.display = 'block';
+            } else {
+                alerta.style.display = 'none';
+            }
+        }
+
+        function getFormData() {
+            const data = {};
+            new FormData(form).forEach((v, k) => { data[k] = v; });
+            return data;
+        }
+
+        function enviarWhatsApp() {
+            const data = getFormData();
+            let mensaje = '📝 WEB INSTITUCIONAL - RESPUESTAS\n\n';
+            mensaje += `🏢 ${data.nombre_empresa}\n`;
+            mensaje += `👤 Contacto: ${data.nombre}\n\n`;
+            mensaje += `📝 ¿Qué hace?: ${data.que_hace}\n`;
+            mensaje += `⏰ Trayectoria: ${data.trayectoria}\n`;
+            mensaje += `🎯 Servicios:\n${data.servicios}\n\n`;
+            mensaje += `📋 Secciones: ${data.secciones}\n`;
+            mensaje += `💼 Mostrar trabajos: ${data.mostrar_trabajos || '(no especificado)'}\n`;
+            mensaje += `🎨 Logo: ${data.logo || '(no especificado)'}\n`;
+            mensaje += `👥 Equipo: ${data.mostrar_equipo || '(no especificado)'}\n`;
+            mensaje += `⭐ Testimonios: ${data.testimonios || '(no especificado)'}\n`;
+            mensaje += `📸 Fotos: ${data.fotos || '(no especificado)'}\n\n`;
+            mensaje += `📞 Contacto preferido: ${data.contacto}\n`;
+            mensaje += `💫 Sensación: ${data.sensacion}\n`;
+            mensaje += `🎨 Colores: ${data.colores || '(no especificado)'}\n`;
+            mensaje += `🌐 Referencias: ${data.referencias || '(ninguna)'}\n`;
+            if (data.notas) mensaje += `\n📌 Notas: ${data.notas}\n`;
+            mensaje += `\n📲 WhatsApp: ${data.whatsapp}`;
+            
+            const numeroWhatsApp = '542616155895';
+            const mensajeEncodificado = encodeURIComponent(mensaje);
+            const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensajeEncodificado}`;
+            
+            window.open(urlWhatsApp, '_blank');
+            showSuccess();
+        }
+
+        function showSuccess() {
+            const msg = document.getElementById('successMsg');
+            msg.classList.add('show');
+            setTimeout(() => {
+                msg.classList.remove('show');
+                form.reset();
+                volver();
+            }, 2000);
+        }
+
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+    </script>
+</body>
+</html>
